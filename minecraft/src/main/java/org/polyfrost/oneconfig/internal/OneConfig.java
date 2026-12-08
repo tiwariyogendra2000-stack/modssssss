@@ -468,7 +468,7 @@ public class OneConfig implements ClientModInitializer {
         LOGGER.info("Loading OneConfig v{}", v);
         McFontService.INSTANCE.init();
         OneConfigComposeHooks.INSTANCE.install();
-        ThirdPartyModCategories.INSTANCE.init();
+        if (CompatibilityPlatformImpl.DETECT_EXTERNAL_MODS) ThirdPartyModCategories.INSTANCE.init();
         BuiltinPages.register();
         // force class-load so the hello/disconnect handlers are armed before joining any server
         HypixelUtils.isHypixel();

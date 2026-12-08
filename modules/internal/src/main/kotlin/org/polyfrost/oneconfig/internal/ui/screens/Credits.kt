@@ -180,10 +180,11 @@ private fun Masthead() {
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(translated("oneconfig.credits.by", "by"), color = theme.textColorSecondary, fontSize = theme.typography.small.fontSize)
-            rememberSvgResourcePainter("assets/oneconfig/brand/by-polyfrost.svg")?.let { poly ->
-                Image(painter = poly, contentDescription = "Polyfrost", modifier = Modifier.size(104.dp, 18.dp))
-            }
+            Text(
+                translated("oneconfig.credits.built_on", "Built on the open source OneConfig project. The people below made it."),
+                color = theme.textColorSecondary,
+                fontSize = theme.typography.small.fontSize,
+            )
             oneConfigVersion?.let { version ->
                 Badge("v$version", Modifier.padding(start = 4.dp))
             }
@@ -265,9 +266,14 @@ private fun Legal() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(translated("oneconfig.credits.legal", "Legal and corporate"), color = theme.textColorSecondary, fontSize = theme.typography.caption.fontSize)
-        rememberSvgResourcePainter("assets/oneconfig/brand/atmofrost.svg")?.let { atmofrost ->
-            Image(painter = atmofrost, contentDescription = "Atmofrost", modifier = Modifier.size(68.dp, 28.dp))
-        }
+        // the notice the LGPL asks a modified version to keep in front of its users
+        Text(
+            translated(
+                "oneconfig.credits.legal",
+                "Roto Menu is a modified version of OneConfig by Polyfrost and its contributors, used under the GNU LGPL v3.0. It comes with no warranty.",
+            ),
+            color = theme.textColorSecondary,
+            fontSize = theme.typography.caption.fontSize,
+        )
     }
 }
