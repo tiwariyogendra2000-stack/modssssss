@@ -27,7 +27,7 @@ class ModrinthChangelog(val title: String, val document: Node)
 
 object ModrinthChangelogs {
     private val logger = LoggerFactory.getLogger("OneConfig/Changelog")
-    private const val USER_AGENT = "Polyfrost/OneConfig (polyfrost.org)"
+    private const val USER_AGENT = "RotoMenu"
     private const val TIMEOUT_MS = 10_000
     private val versionLink = Regex("""^https?://(?:www\.)?modrinth\.com/[^/?#]+/([^/?#]+)/version/([^/?#]+)/?(?:[?#].*)?$""", RegexOption.IGNORE_CASE)
     private val cache = ConcurrentHashMap<ModrinthVersionLink, ModrinthChangelog>()
