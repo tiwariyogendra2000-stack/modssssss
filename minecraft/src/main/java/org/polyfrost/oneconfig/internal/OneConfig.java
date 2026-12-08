@@ -76,6 +76,8 @@ import org.polyfrost.compose.minecraft.render.gl.GlHost;
 import org.polyfrost.compose.minecraft.mc.McItemIcons;
 import org.polyfrost.oneconfig.internal.ui.compose.impls.HudEditorUIScreen;
 import org.polyfrost.oneconfig.internal.ui.compose.impls.OneConfigUIScreen;
+//? if > 1.8.9
+import org.polyfrost.oneconfig.internal.roto.RotoModules;
 import org.polyfrost.oneconfig.internal.ui.hud.BuiltinHudRegistrar;
 import org.polyfrost.oneconfig.internal.ui.hud.LegacyHudRenderer;
 import org.polyfrost.oneconfig.internal.ui.keybind.KeybindConflicts;
@@ -362,7 +364,7 @@ public class OneConfig implements ClientModInitializer {
                     try {
                         ConfigManager.setProfileSwitchDispatcher(Platform.screen()::runOnUiThread);
                         try {
-                            ConfigEntrypoints.registerAll();
+                            if (CompatibilityPlatformImpl.DETECT_EXTERNAL_MODS) ConfigEntrypoints.registerAll();
                         } catch (Throwable t) {
                             LOGGER.error("Failed to run the OneConfig config entrypoints", t);
                         }
@@ -380,15 +382,19 @@ public class OneConfig implements ClientModInitializer {
                     MinecraftKeybindProfiles.init();
                     ProfileKeybinds.init();
                     ConfigRegistry.INSTANCE.loadFrom(ConfigManager.active(), ConfigSource.OC);
-                    BuiltinHudRegistrar.register();
-                    ModGates.register();
                     //? if > 1.8.9
-                    ArmorHudCompat.register();
-                    //? if wwaypoints_compat
-                    WWaypointsCompat.register();
+                    RotoModules.registerHuds();
+                    BuiltinHudRegistrar.register();
+                    if (CompatibilityPlatformImpl.DETECT_EXTERNAL_MODS) {
+                        ModGates.register();
+                        //? if > 1.8.9
+                        ArmorHudCompat.register();
+                        //? if wwaypoints_compat
+                        WWaypointsCompat.register();
+                    }
                     ThemeRegistry.INSTANCE.loadFromConfig();
                     // names Hotwire's types, so it cannot be loaded without Hotwire
-                    if (FabricLoader.getInstance().isModLoaded("hotwire")) HotwireLifecycle.register();
+                    if (CompatibilityPlatformImpl.DETECT_EXTERNAL_MODS && FabricLoader.getInstance().isModLoaded("hotwire")) HotwireLifecycle.register();
                 });
         EventManager.register(WorldEvent.Load.class, e -> {
             showFirstLaunchNotification();
@@ -471,13 +477,17 @@ public class OneConfig implements ClientModInitializer {
         registerKeybinds();
         new OneConfigConfig();
         new ThemeConfig();
+        //? if > 1.8.9
+        RotoModules.register();
         registerCommands();
         registerEventHandlers();
         MainMenuFpsSampler.init();
         ClassPreloader.init();
-        //? if fabric
-        ModMenuShimLoader.enable();
-        KaleidoCompat.enable();
+        if (CompatibilityPlatformImpl.DETECT_EXTERNAL_MODS) {
+            //? if fabric
+            ModMenuShimLoader.enable();
+            KaleidoCompat.enable();
+        }
         //? if > 1.8.9
         PauseMenuButton.register();
 
