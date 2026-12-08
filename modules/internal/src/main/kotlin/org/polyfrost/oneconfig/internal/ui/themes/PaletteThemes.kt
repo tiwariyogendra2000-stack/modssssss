@@ -251,3 +251,55 @@ val NordLight = paletteTheme(
     light = true,
     info = PaletteInfo(NORD_GROUP, "Nord Light", NordAccents, 3),
 )
+
+private const val ROTO_GROUP = "Roto"
+
+private val RotoAccents = paletteAccents(
+    "Cyan" to 0xFF3DD6EE,
+    "Aqua" to 0xFF2FE0C2,
+    "Azure" to 0xFF4AA8FF,
+    "Violet" to 0xFF9B8CFF,
+    "Rose" to 0xFFFF7AA8,
+    "Amber" to 0xFFFFC857,
+)
+
+// see-through panels with a light cyan rim, so the game stays visible behind the menu
+val RotoDark = paletteTheme(
+    "roto", "Roto",
+    page = Color(0xB80B1418),
+    sidebar = Color(0xA60E1A20),
+    chip = Color(0x8C1B2B33),
+    modCard = Color(0x66182830),
+    component = Color(0xFF1B2B33),
+    popup = Color(0xFF12202A),
+    border = Color(0x5C7FDCEB),
+    text = Color(0xFFEAF8FB),
+    textSecondary = Color(0x99CDE7EE),
+    accentText = Color(0xFF06181D),
+    shadow = Color(0xFF000000),
+    thumb = Color(0xFFEAF8FB),
+    favorite = Color(0xFFFFC857),
+    track = Color(0xFF2A3F49),
+    light = false,
+    info = PaletteInfo(ROTO_GROUP, "Roto", RotoAccents, 0),
+)
+
+val RotoLight = paletteTheme(
+    "roto-light", "Roto Light",
+    page = Color(0xB0F2FBFD),
+    sidebar = Color(0xB2E6F5F8),
+    chip = Color(0x80CFE8EE),
+    modCard = Color(0x80DCF0F4),
+    component = Color(0xFFDCF0F4),
+    popup = Color(0xFFE9F7FA),
+    border = Color(0x9976C5D6),
+    text = Color(0xFF0E2A33),
+    textSecondary = Color(0xFF3F6470),
+    accentText = Color(0xFFF2FBFD),
+    shadow = Color(0xFF000000),
+    thumb = Color(0xFF0E2A33),
+    favorite = Color(0xFFE08A1E),
+    track = Color(0x663F6470),
+    light = true,
+    info = PaletteInfo(ROTO_GROUP, "Roto Light", RotoAccents, 2),
+)

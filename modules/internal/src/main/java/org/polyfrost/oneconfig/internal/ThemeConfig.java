@@ -43,10 +43,10 @@ public class ThemeConfig extends Config {
     public static final int SOUND_THEME_MINECRAFT = 2;
 
     @Include
-    public static String activeTheme = "Polyfrosted Dark";
+    public static String activeTheme = "Roto";
 
-    @Color(title = "Accent Color", description = "The accent color of the OneConfig Interface", icon = "paintbrush", gradient = true)
-    public static PolyColor accentColor = new PolyColor(0xFF2B4BFF);
+    @Color(title = "Accent Color", description = "The accent color of the Roto Menu interface", icon = "paintbrush", gradient = true)
+    public static PolyColor accentColor = new PolyColor(0xFF28BFE0);
 
     @Switch(title = "Animations", description = "Turns every animation in OneConfig on or off", icon = "refresh")
     public static boolean animations = true;
