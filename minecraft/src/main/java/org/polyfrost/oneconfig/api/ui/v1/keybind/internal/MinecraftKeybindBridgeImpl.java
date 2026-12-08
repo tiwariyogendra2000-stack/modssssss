@@ -61,7 +61,7 @@ public final class MinecraftKeybindBridgeImpl implements MinecraftKeybindBridge 
     private final Set<String> usedPaths = new HashSet<>();
 
     private KeyMapping.Category categoryFor(String name) {
-        String label = (name == null || name.isBlank()) ? "OneConfig" : name;
+        String label = (name == null || name.isBlank()) ? "Roto Menu" : name;
         return categories.computeIfAbsent(label, n -> {
             Identifier id = Identifier.fromNamespaceAndPath("oneconfig", uniquePath(n));
             KeyMapping.Category category = KeyMapping.Category.register(id);
@@ -83,7 +83,7 @@ public final class MinecraftKeybindBridgeImpl implements MinecraftKeybindBridge 
     }
     //?} else {
     /*private String categoryFor(String name) {
-        String label = (name == null || name.isBlank()) ? "OneConfig" : name;
+        String label = (name == null || name.isBlank()) ? "Roto Menu" : name;
         //? if > 1.8.9 {
         Map<String, Integer> order = KeyMappingCategoryAccessor.oneconfig$categorySortOrder();
         if (!order.containsKey(label)) order.put(label, order.size());
