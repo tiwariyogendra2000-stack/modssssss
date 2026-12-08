@@ -46,9 +46,16 @@ public class CompatibilityPlatformImpl implements CompatibilityPlatform {
     // by its own id, the mod each copy stands in for that Hotwire runs in place of a mod it could not update in place
     public static volatile Map<String, String> liveCopies = Collections.emptyMap();
 
+    public static final String SELF_MOD_ID = "oneconfig";
+
+    /** Whether mods from the mods folder are detected and listed, off unless {@code -Drotomenu.detectMods=true} */
+    public static final boolean DETECT_EXTERNAL_MODS = Boolean.getBoolean("rotomenu.detectMods");
+
     @Override
     public Set<ModInfo> getMods() {
         return FabricLoader.getInstance().getAllMods().stream()
+                // Roto Menu only ships its inbuilt modules, so mods from the mods folder are not listed
+                .filter(mod -> DETECT_EXTERNAL_MODS || SELF_MOD_ID.equals(mod.getMetadata().getId()))
                 .map(mod -> {
                     var metadata = mod.getMetadata();
                     return new ModInfo(

@@ -239,6 +239,8 @@ object CompatLoader {
     }
 
     fun requireTranslations(priority: Int = 0, skip: Boolean = false, init: () -> Unit) {
+        // no config is extracted from other mods while their detection is off
+        if (!CompatibilityPlatformImpl.DETECT_EXTERNAL_MODS) return
         if (!skip) markFirstModAsSkip()
         // checked under the lock so an init added while runPending swaps the list is not lost
         val queued = synchronized(list) {

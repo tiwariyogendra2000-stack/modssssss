@@ -407,7 +407,7 @@ private fun Account() {
                     val session = LocalShell.current.session
                     Text(session.playerName, color = LocalTheme.current.textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        session.versionLabel.ifBlank { "OneConfig" },
+                        session.versionLabel.ifBlank { "Roto Menu" },
                         color = LocalTheme.current.textColorSecondary,
                         fontSize = LocalTheme.current.typography.caption.fontSize,
                         maxLines = 1,
