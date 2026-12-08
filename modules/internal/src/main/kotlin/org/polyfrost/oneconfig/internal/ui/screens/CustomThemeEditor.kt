@@ -215,8 +215,8 @@ private fun customThemeMenu(spec: CustomThemeSpec, active: Boolean, onNotice: (E
 }
 
 private fun baseLabel(base: CustomBase): String = when (base) {
-    CustomBase.POLYFROSTED -> translated("oneconfig.themes.custom.base.polyfrosted", "Polyfrosted")
-    CustomBase.POLYGLASS -> translated("oneconfig.themes.custom.base.polyglass", "PolyGlass")
+    CustomBase.POLYFROSTED -> translated("oneconfig.themes.custom.base.polyfrosted", "Frosted")
+    CustomBase.POLYGLASS -> translated("oneconfig.themes.custom.base.polyglass", "Glass")
     CustomBase.MINECRAFT -> translated("oneconfig.themes.custom.base.minecraft", "Minecraft")
 }
 

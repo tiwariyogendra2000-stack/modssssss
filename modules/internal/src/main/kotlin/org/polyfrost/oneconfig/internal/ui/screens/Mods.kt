@@ -677,17 +677,27 @@ fun ModCard(
         label = mod.title.asRenderText(),
         interactionSource = interactionSource,
     ) {
+        val cardPreview = if (LocalShell.current.warming) null else mod.preview
         Column(Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
-                val preview = if (LocalShell.current.warming) null else mod.preview
+                val preview = cardPreview
                 val icon = remember(mod.icon) { mod.icon?.takeIf(::canRenderIcon) }
                 if (preview != null) {
                     preview(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp))
                 } else if (icon != null) {
-                    Icon(icon, color = theme.textColor, modifier = Modifier.size(48.dp))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(icon, color = theme.textColor, modifier = Modifier.size(36.dp))
+                        Text(
+                            remember(mod.title) { mod.title.asRenderText() },
+                            theme.typography.titleSmall,
+                            color = theme.textColor,
+                            lineHeight = 18.sp,
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                        )
+                    }
                 } else {
                     Text(
                         remember(mod.title) { mod.title.asRenderText() },
@@ -735,14 +745,27 @@ fun ModCard(
                     .padding(horizontal = 8.dp, vertical = 2.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    mod.title,
-                    color = footerTextColor,
-                    fontSize = ModCardNameSize,
-                    lineHeight = 16.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                if (toggle != null && cardPreview == null) {
+                    // the name already sits in the card, so the switch says what it does instead of repeating it
+                    Text(
+                        if (enabled) translated("oneconfig.mods.card.enabled", "ENABLED") else translated("oneconfig.mods.card.disabled", "DISABLED"),
+                        color = footerTextColor,
+                        fontSize = 10.sp,
+                        lineHeight = 16.sp,
+                        fontWeight = FontWeight.Medium,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                } else {
+                    Text(
+                        mod.title,
+                        color = footerTextColor,
+                        fontSize = ModCardNameSize,
+                        lineHeight = 16.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
         }
 

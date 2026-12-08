@@ -64,7 +64,7 @@ public class OneConfigConfig extends Config {
         subcategory = "oneconfig.preferences.category.gui",
         description = "oneconfig.preferences.hud_first.description"
     )
-    public static boolean hudFirst = false;
+    public static boolean hudFirst = true;
 
     @Keybind(
         title = "oneconfig.preferences.hud_settings_keybind.title",
