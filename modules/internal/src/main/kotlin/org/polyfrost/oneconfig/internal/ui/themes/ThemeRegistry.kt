@@ -31,10 +31,11 @@ object ThemeRegistry {
         get() = selectedTheme?.let(UiFonts::apply)
         internal set(value) {
             selectedTheme = value?.let(UiFonts::unwrap)
-            UiFonts.follow(selectedTheme?.customSpec)
+            // pixel themes keep their own font
+            UiFonts.follow(selectedTheme?.customSpec, selectedTheme?.typography === PolyfrostedDark.typography)
         }
 
-    private const val DEFAULT_THEME_NAME = "Polyfrosted Dark"
+    private const val DEFAULT_THEME_NAME = "Roto"
 
     private const val CUSTOM_KEY_PREFIX = "custom:"
 
@@ -44,6 +45,8 @@ object ThemeRegistry {
     )
 
     init {
+        register(RotoDark)
+        register(RotoLight)
         register(PolyfrostedDark)
         register(PolyfrostedLight)
         register(PolyGlassDark)

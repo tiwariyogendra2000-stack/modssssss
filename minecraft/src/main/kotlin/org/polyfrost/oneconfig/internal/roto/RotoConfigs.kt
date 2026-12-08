@@ -207,4 +207,38 @@ object HudEditorModule : KtConfig("roto-hud-editor", "HUD Editor", Category.HUD)
         HudManager.openEditor()
     }
 }
+
+// More modules
+
+object FullbrightModule : KtConfig("roto-fullbright", "Fullbright", Category.VISUALS) {
+    var enabled by masterToggle(false)
+    var nightVision by switch("Night vision", true, description = "Lights up caves and nights fully, only on your screen.")
+    var gamma by slider("Brightness", 100f, min = 0f, max = 100f, unit = "%")
+}
+
+object ToggleSneakModule : KtConfig("roto-toggle-sneak", "Toggle Sneak", Category.COMBAT) {
+    var enabled by masterToggle(false)
+    val about by info("How it works", "The sneak key switches sneaking on and off instead of having to be held.")
+}
+
+object StaticFovModule : KtConfig("roto-static-fov", "Static FOV", Category.COMBAT) {
+    var enabled by masterToggle(false)
+    var effects by slider("FOV effects", 0f, min = 0f, max = 100f, unit = "%", description = "How much sprinting, speed and bows change your field of view.")
+}
+
+object ViewBobbingModule : KtConfig("roto-view-bobbing", "View Bobbing", Category.VISUALS) {
+    var enabled by masterToggle(false)
+    var bobbing by switch("View bobbing", false, description = "Whether the camera sways while you walk.")
+}
+
+object PerformanceModule : KtConfig("roto-performance", "Performance Boost", Category.PERFORMANCE) {
+    var enabled by masterToggle(false)
+    var noShadows by switch("Disable entity shadows", true)
+    var noClouds by switch("Disable clouds", true)
+}
+
+object AutoRespawnModule : KtConfig("roto-auto-respawn", "Auto Respawn", Category.QOL) {
+    var enabled by masterToggle(false)
+    var delay by slider("Delay", 10f, min = 0f, max = 100f, unit = " ticks", description = "How long the death screen stays before you respawn.")
+}
 //?}

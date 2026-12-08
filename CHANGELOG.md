@@ -5,6 +5,24 @@ All notable changes to OneConfig are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.0] - 2026-12-08
+
+Roto Menu, a modified version of OneConfig.
+
+### Added
+- Glass look for the vanilla menus and settings screens
+- Roto glass theme with a cyan accent, the default, and Outfit as the default interface and HUD font
+- Keystrokes HUD drawn as a grid of key tiles
+- More inbuilt HUDs: Speedometer, Reach Display, Combo Counter, Memory Usage, Server Address, Player Count, Health Display, Saturation Display, Light Level, Pitch & Yaw, Session Playtime and Item Counter
+- More inbuilt modules: Fullbright, Toggle Sneak, Static FOV, View Bobbing, Performance Boost and Auto Respawn
+- The release jar nests the UI library, Fabric Language Kotlin and Fabric API
+
+### Changed
+- Right Shift opens the HUD layout screen first, with the logo and an Open Menu button in the middle
+- Mod cards say whether a module is enabled instead of repeating its name
+- New logo and wordmark
+- Default HUD positions no longer overlap
+
 ## [1.11.1] - 2026-12-07
 
 ### Added

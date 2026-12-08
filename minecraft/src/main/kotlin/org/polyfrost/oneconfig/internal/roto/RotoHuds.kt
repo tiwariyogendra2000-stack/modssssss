@@ -12,6 +12,7 @@ import kotlin.math.roundToInt
 
 private const val FAST = 50_000_000L
 private const val SLOW = 250_000_000L
+internal const val HUD_FONT = "Outfit"
 
 private val mc: Minecraft get() = Minecraft.getInstance()
 
@@ -24,6 +25,10 @@ abstract class RotoTextHud(
     private val interval: Long = SLOW,
     private val startAt: Pair<Float, Float>? = null,
 ) : TextHud("roto_$id.yml", title, category, prefix) {
+    init {
+        fontFamily = HUD_FONT
+    }
+
     override fun updateFrequency(): Long = interval
     override fun showByDefault(): Boolean = startAt != null
     override fun defaultPosition(): Pair<Float, Float>? = startAt
@@ -40,29 +45,15 @@ class ToggleSprintHud : RotoTextHud("toggle_sprint", "Toggle Sprint", Hud.Catego
     }
 }
 
-class KeystrokesHud : RotoTextHud("keystrokes", "Keystrokes", Hud.Category.COMBAT, interval = FAST, startAt = 10f to 90f) {
-    private fun key(label: String, down: Boolean) = if (down) "[$label]" else " $label "
-
-    override fun getText(): String {
-        val o = mc.options
-        return buildString {
-            append("    ").append(key("W", o.keyUp.isDown)).append('\n')
-            append(key("A", o.keyLeft.isDown)).append(key("S", o.keyDown.isDown)).append(key("D", o.keyRight.isDown)).append('\n')
-            append(key("LMB", o.keyAttack.isDown)).append(' ').append(key("RMB", o.keyUse.isDown)).append('\n')
-            append(key("SPACE", o.keyJump.isDown))
-        }
-    }
-}
-
-class CpsHud : RotoTextHud("cps", "CPS Counter", Hud.Category.COMBAT, "CPS: ", FAST, 10f to 28f) {
+class CpsHud : RotoTextHud("cps", "CPS Counter", Hud.Category.COMBAT, "CPS: ", FAST, 8f to 32f) {
     override fun getText(): String = "${RotoState.cps(0)} | ${RotoState.cps(1)}"
 }
 
-class FpsHud : RotoTextHud("fps", "FPS Counter", Hud.Category.INFO, "FPS: ", startAt = 10f to 10f) {
+class FpsHud : RotoTextHud("fps", "FPS Counter", Hud.Category.INFO, "FPS: ", startAt = 8f to 8f) {
     override fun getText(): String = mc.fps.toString()
 }
 
-class PingHud : RotoTextHud("ping", "Ping Display", Hud.Category.INFO, "Ping: ", 1_000_000_000L, 10f to 46f) {
+class PingHud : RotoTextHud("ping", "Ping Display", Hud.Category.INFO, "Ping: ", 1_000_000_000L, 8f to 56f) {
     override fun getText(): String {
         val player = mc.player ?: return "0 ms"
         val latency = mc.connection?.getPlayerInfo(player.uuid)?.latency ?: 0
@@ -70,7 +61,7 @@ class PingHud : RotoTextHud("ping", "Ping Display", Hud.Category.INFO, "Ping: ",
     }
 }
 
-class CoordinatesHud : RotoTextHud("coordinates", "Coordinates", Hud.Category.INFO, "XYZ: ", FAST, 10f to 64f) {
+class CoordinatesHud : RotoTextHud("coordinates", "Coordinates", Hud.Category.INFO, "XYZ: ", FAST, 8f to 80f) {
     override fun getText(): String {
         val p = mc.player ?: return "0, 0, 0"
         return "${p.x.toInt()}, ${p.y.toInt()}, ${p.z.toInt()}"

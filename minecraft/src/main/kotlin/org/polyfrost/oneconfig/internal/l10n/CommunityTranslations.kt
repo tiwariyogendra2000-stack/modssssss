@@ -20,6 +20,7 @@ import java.util.function.Function
 
 object CommunityTranslations {
     private const val DISTRIBUTION_URL = "https://translations.r2.polyfrost.org/v1"
+    private val ENABLED = java.lang.Boolean.getBoolean("rotomenu.communityTranslations")
     private const val SOURCE_LANGUAGE = "en_us"
     private val MANIFEST_TTL = TimeUnit.HOURS.toMillis(6)
     private val RETRY_DELAY = TimeUnit.MINUTES.toMillis(10)
@@ -40,6 +41,8 @@ object CommunityTranslations {
 
     @JvmStatic
     fun apply(languages: List<String>, namespaces: Collection<String>, existing: Function<String, String?>, sink: BiConsumer<String, String>) {
+        // the upstream community translations describe the original mod, so this fork does not fetch or apply them
+        if (!ENABLED) return
         runCatching {
             val wanted = languages.map(::normalize).filter { it != SOURCE_LANGUAGE }.distinct()
             if (wanted.isEmpty()) return

@@ -179,6 +179,8 @@ class OneConfigSetupPlugin : Plugin<Project> {
 
             "api"(versionedCatalog["commonmark"])
             "modApi"("org.polyfrost:polycompose-${stonecutter.current.project}:$polyComposeVersion")
+            // nested into the release jar so the UI library does not have to be installed next to the mod
+            "bundle"("org.polyfrost:polycompose-${stonecutter.current.project}:$polyComposeVersion") { isTransitive = false }
             handleApiDep(versionedCatalog.bundles["adventure"])
             handleApiDep(versionedCatalog["design-ui"])
             handleApiDep(versionedCatalog["design-tokens"])
@@ -238,6 +240,9 @@ class OneConfigSetupPlugin : Plugin<Project> {
                     else -> "0.116.17+1.21.1"
                 }
                 "modApi"("net.fabricmc.fabric-api:fabric-api:$fullFabricApiVersion")
+                // nested as well, so the release jar starts on a plain Fabric install
+                "bundle"(versionedCatalog["fabric-language-kotlin"]) { isTransitive = false }
+                "bundle"("net.fabricmc.fabric-api:fabric-api:$fullFabricApiVersion") { isTransitive = false }
             }
 
             if (versionedCatalog.has("vulkanmod")) {
