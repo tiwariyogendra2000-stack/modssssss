@@ -492,7 +492,7 @@ public class OneConfigConfig extends Config {
     private static OneConfigKeybind registeredHudToggleAllKeybind;
 
     public OneConfigConfig() {
-        super("oneconfig.json", "assets/oneconfig/brand/oneconfig-icon.svg", "OneConfig", Category.QOL);
+        super("oneconfig.json", "assets/oneconfig/brand/oneconfig-icon.svg", "Roto Menu", Category.QOL);
         INSTANCE = this;
     }
 

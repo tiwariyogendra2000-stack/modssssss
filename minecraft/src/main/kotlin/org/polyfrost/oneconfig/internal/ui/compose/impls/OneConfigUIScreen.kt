@@ -352,7 +352,7 @@ class OneConfigUIScreen @JvmOverloads constructor(
             }
         } catch (t: Throwable) {
             UiErrors.warn("Failed to build the version label for the OneConfig UI", t)
-            shell.session.updateVersionLabel("OneConfig")
+            shell.session.updateVersionLabel("Roto Menu")
         }
 
         HudManager.overrideShowInScreens = true
