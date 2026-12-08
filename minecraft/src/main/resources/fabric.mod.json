@@ -5,7 +5,7 @@
     "oneconfigv1",
     "oneconfigbootstrap"
   ],
-  "name": "OneConfig",
+  "name": "Roto Menu",
   "version": "${mod_version}",
   "description": "Access all your mod settings in one place, with a sleek and intuitive interface.",
   "authors": [

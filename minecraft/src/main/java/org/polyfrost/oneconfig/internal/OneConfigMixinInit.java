@@ -76,6 +76,11 @@ public class OneConfigMixinInit implements IMixinConfigPlugin {
         mixins.add("keybind.Mixin_LegacySharedKeyCodes");
         *///?}
 
+        //? if > 1.8.9 {
+        mixins.add("roto.Mixin_TabListStyling");
+        mixins.add("roto.Mixin_BossBarStyling");
+        //?}
+
         //? if moul_compat {
         RelocatedMixins.INSTANCE.register(e -> {
             mixins.add(e);
