@@ -126,7 +126,7 @@ private val ISLAND_LEADING_WIDTH = 172.dp
 private val ISLAND_PILL_RADIUS = 26.dp
 private val ISLAND_PANEL_RADIUS = 20.dp
 private val ISLAND_GLASS_ALPHA = 0.66f
-private val BRAND_BLUE_SOFT = Color(0xFF5187F1)
+private val BRAND_BLUE_SOFT = Color(0xFF62E0EE)
 private val LAUNCHER_GLASS = Color(0x9911171C)
 private val LAUNCHER_SHADOW = Color(0x2E000000)
 private val LAUNCHER_DIM = Color(0x1F000000)
@@ -700,7 +700,7 @@ private fun LauncherMark(modifier: Modifier = Modifier) {
             colorFilter = ColorFilter.tint(LAUNCHER_SHADOW),
             modifier = Modifier.width(LAUNCHER_MARK_WIDTH).offset(y = 1.dp).blur(6.dp, BlurredEdgeTreatment.Unbounded),
         )
-        Image(painter, contentDescription = null, colorFilter = ColorFilter.tint(Color.White), modifier = Modifier.width(LAUNCHER_MARK_WIDTH))
+        Image(painter, contentDescription = null, colorFilter = ColorFilter.tint(BRAND_BLUE_SOFT), modifier = Modifier.width(LAUNCHER_MARK_WIDTH))
     }
 }
 
@@ -765,7 +765,7 @@ internal fun HudLauncher(
     val rise = with(density) { LAUNCHER_RISE.toPx() }
     val slide = with(density) { LAUNCHER_SLIDE.toPx() }
     val rim = { EaseOutCubic.transform(stage(intro(), 0.15f, 0.5f)) }
-    val mods = translated("oneconfig.hud.island.mods", "Mods")
+    val mods = translated("oneconfig.hud.island.mods", "Open Menu")
     val start = extras.filter { it.slot == HudEditorLauncherSlot.Start }
     val end = extras.filter { it.slot == HudEditorLauncherSlot.End }
 
