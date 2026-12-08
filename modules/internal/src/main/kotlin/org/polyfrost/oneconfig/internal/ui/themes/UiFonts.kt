@@ -35,7 +35,31 @@ object UiFonts {
     private var fontLoader: FontLoader? = null
 
     internal val loader: FontLoader
-        get() = fontLoader ?: FontLoader(folder, emptyList()).also { fontLoader = it }
+        get() = fontLoader ?: FontLoader(folder, emptyList()).also {
+            fontLoader = it
+            installBundled(it)
+        }
+
+    const val DEFAULT_FAMILY = "Outfit"
+    private val BUNDLED = listOf("Outfit-Regular.ttf", "Outfit-Medium.ttf", "Outfit-SemiBold.ttf", "Outfit-Bold.ttf")
+
+    // text and headings use the bundled family unless the theme picks its own
+    private val defaultPicks = mapOf(FontSlot.Sans to FontSlotSpec(DEFAULT_FAMILY), FontSlot.Display to FontSlotSpec(DEFAULT_FAMILY))
+
+    /** Copies the bundled fonts into the fonts folder, where the loader finds them like any installed font */
+    private fun installBundled(loader: FontLoader) {
+        val target = loader.fontsFolder ?: return
+        for (name in BUNDLED) {
+            try {
+                val file = target.resolve(name)
+                if (Files.exists(file)) continue
+                Files.createDirectories(target)
+                UiFonts::class.java.getResourceAsStream("/assets/oneconfig/fonts/$name")?.use { Files.copy(it, file) }
+            } catch (_: Exception) {
+                // the theme falls back to its own font when the family is missing
+            }
+        }
+    }
 
     internal var background: Executor = Executor { Multithreading.submit(it) }
 
@@ -95,9 +119,11 @@ object UiFonts {
 
     fun problems(slot: FontSlot): List<FontProblem> = loaded.problems.filter { it.slot == slot }
 
-    internal fun follow(spec: CustomThemeSpec?) {
+    /** [defaults] is whether a theme without font picks of its own gets the bundled family, false for pixel themes */
+    internal fun follow(spec: CustomThemeSpec?, defaults: Boolean = false) {
         val id = spec?.themeId
-        val next = spec?.fontSpecs().orEmpty()
+        val own = spec?.fontSpecs().orEmpty()
+        val next = if (own.isEmpty() && defaults) defaultPicks else own
         if (id == source && next == picks) return
         if (id != source) {
             source = id

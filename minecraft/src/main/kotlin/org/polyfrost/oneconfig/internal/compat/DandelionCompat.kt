@@ -174,7 +174,7 @@ object DandelionCompat {
                 property.title = option.name()
                 property.description =
                     Component.literal("Failed to create compat entry for option! ").append(option.name())
-                        .append("\nPlease report this to the Polyfrost Discord: https://discord.gg/polyfrost")
+                        .append("\nPlease report this on the Roto Menu issue tracker.")
                 property.visualizer = Visualizer.InfoVisualizer::class.java
                 property.category = category
                 property.subcategory = subcategory
@@ -379,7 +379,7 @@ object DandelionCompat {
             Component.literal("Option currently not supported by OneConfig")
                 .append("\nType: ").append(controller.javaClass.simpleName ?: "Unknown")
                 .append("\nIf you need to access this option, please open the mod config manually via Mod Menu.")
-                .append("\nThe Polyfrost team will be working on adding support for this option soon!")
+                .append("\nSupport for this option has not been added yet.")
         property.visualizer = Visualizer.InfoVisualizer::class.java
         property.category = category
         property.subcategory = subcategory
