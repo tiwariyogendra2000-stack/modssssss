@@ -765,7 +765,7 @@ internal fun HudLauncher(
     val rise = with(density) { LAUNCHER_RISE.toPx() }
     val slide = with(density) { LAUNCHER_SLIDE.toPx() }
     val rim = { EaseOutCubic.transform(stage(intro(), 0.15f, 0.5f)) }
-    val mods = translated("oneconfig.hud.island.mods", "Mods")
+    val mods = translated("oneconfig.hud.island.mods", "Open Menu")
     val start = extras.filter { it.slot == HudEditorLauncherSlot.Start }
     val end = extras.filter { it.slot == HudEditorLauncherSlot.End }
 
