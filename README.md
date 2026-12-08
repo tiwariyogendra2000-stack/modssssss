@@ -1,3 +1,13 @@
+# Roto Menu
+
+Roto Menu is a modified version of [OneConfig](https://github.com/Polyfrost/OneConfig) by Polyfrost and its contributors.
+It was changed in December 2026 (rebrand, inbuilt PvP, HUD and interface modules, glass theme) and is distributed under the same
+GNU LGPL v3.0 as the original, see [LICENSE](LICENSE). The copyright notices in the source files are those of the original authors.
+
+The rest of this document is the upstream OneConfig README.
+
+---
+
 ![OneConfig_banner_wide](https://user-images.githubusercontent.com/62163840/226811571-ffe7a524-c96a-4b6e-9ca9-d29439f5174f.png)
 
 # OneConfig

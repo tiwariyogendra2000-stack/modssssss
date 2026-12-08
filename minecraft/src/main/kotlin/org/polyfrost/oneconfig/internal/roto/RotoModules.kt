@@ -8,9 +8,11 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.fabricmc.fabric.api.client.screen.v1.Screens
 import net.kyori.adventure.text.Component as AdventureComponent
 import net.kyori.adventure.text.format.NamedTextColor
+import net.minecraft.client.CloudStatus
 import net.minecraft.client.Minecraft
 import net.minecraft.client.OptionInstance
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.PauseScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
@@ -23,6 +25,9 @@ import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.contents.TranslatableContents
+import net.minecraft.client.player.LocalPlayer
+import net.minecraft.world.effect.MobEffectInstance
+import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.Entity
 import org.apache.logging.log4j.LogManager
 import org.polyfrost.oneconfig.api.event.v1.EventManager
@@ -45,6 +50,12 @@ object RotoState {
 
     @Volatile
     var lastHit: Hit? = null
+
+    /** Horizontal speed in blocks per second, measured each tick */
+    @Volatile
+    var speed = 0.0
+
+    val sessionStart = System.currentTimeMillis()
 
     fun click(button: Int) {
         if (button !in clicks.indices) return
@@ -106,6 +117,7 @@ object RotoModules {
         ToggleSprintModule, CrosshairModule, ZoomModule, HitIndicatorModule, DamageTiltModule,
         ChatTimestampsModule, ChatStylingModule, TabListModule, ScoreboardModule, BossBarModule, HotbarModule,
         InventoryModule, GuiScaleModule,
+        FullbrightModule, ToggleSneakModule, StaticFovModule, ViewBobbingModule, PerformanceModule, AutoRespawnModule,
         MainMenuModule, PauseMenuModule, OptionsMenuModule, ControlsMenuModule, MultiplayerMenuModule,
         WorldSelectionModule, CreateWorldModule, ResourcePacksModule, MenuBackgroundModule, HudEditorModule,
     )
@@ -125,6 +137,10 @@ object RotoModules {
     private var zoomHeld = false
     private var zoomSmoothBefore: Boolean? = null
     private var sprintHeld = false
+    private var nightVisionOurs = false
+    private var deathTicks = 0
+    private var lastX = 0.0
+    private var lastZ = 0.0
 
     private val zoomFov = OptionOverride { mc.options.fov() }
     private val sprintToggle = OptionOverride { mc.options.toggleSprint() }
@@ -139,6 +155,12 @@ object RotoModules {
     private val panoramaSpeed = OptionOverride { mc.options.panoramaSpeed() }
     private val darkLoading = OptionOverride { mc.options.darkMojangStudiosBackground() }
     private val hideSplash = OptionOverride { mc.options.hideSplashTexts() }
+    private val gamma = OptionOverride { mc.options.gamma() }
+    private val sneakToggle = OptionOverride { mc.options.toggleCrouch() }
+    private val fovEffects = OptionOverride { mc.options.fovEffectScale() }
+    private val bobbing = OptionOverride { mc.options.bobView() }
+    private val entityShadows = OptionOverride { mc.options.entityShadows() }
+    private val clouds = OptionOverride { mc.options.cloudStatus() }
 
     private val claims = HashMap<VanillaHudElement, AutoCloseable>()
     private var crosshairClaim: AutoCloseable? = null
@@ -183,6 +205,8 @@ object RotoModules {
         HudManager.register(
             ToggleSprintHud(), KeystrokesHud(), CpsHud(), FpsHud(), PingHud(), CoordinatesHud(), DirectionHud(),
             BiomeHud(), ClockHud(), ArmorHud(), DurabilityHud(), PotionHud(), StatusEffectTimersHud(), HitIndicatorHud(),
+            SpeedHud(), ReachHud(), ComboHud(), MemoryHud(), ServerAddressHud(), PlayerCountHud(), HealthHud(), SaturationHud(),
+            LightLevelHud(), RotationHud(), PlaytimeHud(), ItemCounterHud(),
         )
     }
 
@@ -269,6 +293,8 @@ object RotoModules {
         darkLoading.apply(if (background) MenuBackgroundModule.darkLoading else null)
         hideSplash.apply(if (MainMenuModule.enabled) MainMenuModule.hideSplash else null)
 
+        tickMore(player, screen)
+
         val hotbar = HotbarModule.enabled
         claim(VanillaHudElement.SCOREBOARD, ScoreboardModule.enabled && ScoreboardModule.hide)
         claim(VanillaHudElement.HELD_ITEM_NAME, hotbar && HotbarModule.hideItemName)
@@ -282,6 +308,45 @@ object RotoModules {
         } else if (!crosshair) {
             crosshairClaim?.close()
             crosshairClaim = null
+        }
+    }
+
+    private fun tickMore(player: LocalPlayer?, screen: Any?) {
+        if (player != null) {
+            val dx = player.x - lastX
+            val dz = player.z - lastZ
+            RotoState.speed = kotlin.math.sqrt(dx * dx + dz * dz) * 20.0
+            lastX = player.x
+            lastZ = player.z
+        } else {
+            RotoState.speed = 0.0
+        }
+
+        val bright = FullbrightModule.enabled
+        gamma.apply(if (bright) FullbrightModule.gamma / 100.0 else null)
+        if (bright && FullbrightModule.nightVision && player != null) {
+            // only added on this client, and only tracked as ours when the player did not already have it
+            if (!player.hasEffect(MobEffects.NIGHT_VISION)) {
+                player.addEffect(MobEffectInstance(MobEffects.NIGHT_VISION, MobEffectInstance.INFINITE_DURATION, 0, false, false, false))
+                nightVisionOurs = true
+            }
+        } else if (nightVisionOurs) {
+            player?.removeEffect(MobEffects.NIGHT_VISION)
+            nightVisionOurs = false
+        }
+
+        sneakToggle.apply(if (ToggleSneakModule.enabled) true else null)
+        fovEffects.apply(if (StaticFovModule.enabled) StaticFovModule.effects / 100.0 else null)
+        bobbing.apply(if (ViewBobbingModule.enabled) ViewBobbingModule.bobbing else null)
+        val performance = PerformanceModule.enabled
+        entityShadows.apply(if (performance && PerformanceModule.noShadows) false else null)
+        clouds.apply(if (performance && PerformanceModule.noClouds) CloudStatus.OFF else null)
+
+        if (AutoRespawnModule.enabled && screen is DeathScreen && player != null) {
+            // respawns once per death, the screen closes itself when the server answers
+            if (deathTicks++ == AutoRespawnModule.delay.toInt()) player.respawn()
+        } else {
+            deathTicks = 0
         }
     }
 
