@@ -34,7 +34,7 @@ object ThemeRegistry {
             UiFonts.follow(selectedTheme?.customSpec)
         }
 
-    private const val DEFAULT_THEME_NAME = "Polyfrosted Dark"
+    private const val DEFAULT_THEME_NAME = "Roto"
 
     private const val CUSTOM_KEY_PREFIX = "custom:"
 
@@ -44,6 +44,8 @@ object ThemeRegistry {
     )
 
     init {
+        register(RotoDark)
+        register(RotoLight)
         register(PolyfrostedDark)
         register(PolyfrostedLight)
         register(PolyGlassDark)
