@@ -112,7 +112,10 @@ private const val DARK_SUFFIX = " Dark"
 
 private const val LIGHT_SUFFIX = " Light"
 
-private val UITheme.family: String get() = name.removeSuffix(DARK_SUFFIX).removeSuffix(LIGHT_SUFFIX)
+private val UITheme.family: String get() = themeDisplayName(name).removeSuffix(DARK_SUFFIX).removeSuffix(LIGHT_SUFFIX)
+
+/** The name a built-in theme goes by in the menu, which differs from the one it is saved under */
+internal fun themeDisplayName(name: String): String = name.replace("Polyfrosted", "Frosted").replace("PolyGlass", "Glass")
 
 @Composable
 fun Themes() {
@@ -166,7 +169,7 @@ private fun ThemesHeader() {
             Text(
                 translated(
                     "oneconfig.themes.no_backdrop_glass",
-                    "PolyGlass shows without frosted glass while VulkanMod is installed on this Minecraft version.",
+                    "Glass shows without frosted glass while VulkanMod is installed on this Minecraft version.",
                 ),
                 color = LocalTheme.current.textColorSecondary,
                 modifier = Modifier.padding(horizontal = PageGutter),
@@ -209,7 +212,7 @@ private fun ThemeCard(family: String, variants: List<UITheme>, modifier: Modifie
         },
         controls = {
             if (palette != null && variants.size > 2) {
-                ThemeSelect(variants, shown, { it.palette?.label ?: it.name }, onVariant)
+                ThemeSelect(variants, shown, { it.palette?.label ?: themeDisplayName(it.name) }, onVariant)
             } else {
                 if (shown.isPolyGlass) TintToggle()
                 if (variants.size > 1) VariantToggle(variants, shown, onVariant)
@@ -256,8 +259,9 @@ private fun ThemeCard(family: String, variants: List<UITheme>, modifier: Modifie
 }
 
 private val FamilyCaptions = mapOf(
-    "polyfrosted" to "Frosted panels, the OneConfig look",
-    "polyglass" to "See-through glass over your game",
+    "frosted" to "Frosted panels over a soft blur",
+    "glass" to "See-through glass over your game",
+    "roto" to "Clear glass with a cyan edge, the Roto Menu look",
     "minecraft" to "Blocky, like the vanilla menus",
 )
 

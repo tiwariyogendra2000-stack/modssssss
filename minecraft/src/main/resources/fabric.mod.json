@@ -7,14 +7,14 @@
   ],
   "name": "Roto Menu",
   "version": "${mod_version}",
-  "description": "Access all your mod settings in one place, with a sleek and intuitive interface.",
+  "description": "A minimal glass client menu with inbuilt PvP, HUD and interface modules.",
   "authors": [
-    "Polyfrost"
+    "Roto Menu"
   ],
   "contact": {
-    "homepage": "https://polyfrost.org",
-    "sources": "https://github.com/Polyfrost/OneConfig",
-    "issues": "https://inv.wtf/polyfrost"
+    "homepage": "https://github.com/tiwariyogendra2000-stack/modssssss",
+    "sources": "https://github.com/tiwariyogendra2000-stack/modssssss",
+    "issues": "https://github.com/tiwariyogendra2000-stack/modssssss/issues"
   },
   "icon": "oneconfig-icon.png",
   "license": "LGPL-3.0",
